@@ -16,7 +16,7 @@ public class PostsTest extends TestBase{
         Pet pet = basePetRequest.sendPostToAddNewPet(newPet).
         then()
                 .statusCode(200)
-                .extract().as(new TypeRef< Pet >(){});
+                .extract().as(new TypeRef<>(){});
         assertThat(pet.getId()).isNotNull();
         assertThat(pet.getName()).isEqualTo(newPet.getName());
         assertThat(pet.getStatus()).isEqualTo(newPet.getStatus());
